@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Инна - Массаж лица</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div id="app">
+        <!-- ШАПКА -->
+        <header class="header">
+            <nav class="nav">
+                <div class="nav-brand">
+                    <h1>✨ Инна</h1>
+                    <span class="nav-subtitle">Массаж лица</span>
+                </div>
+                <ul class="nav-menu">
+                    <li><a href="#" data-page="home" class="active">Главная</a></li>
+                    <li><a href="#" data-page="services">Услуги</a></li>
+                    <li><a href="#" data-page="portfolio">Портфолио</a></li>
+                    <li><a href="#" data-page="booking">Запись</a></li>
+                </ul>
+                
+                <!-- КНОПКИ ВХОДА/РЕГИСТРАЦИИ (показываются, если пользователь НЕ авторизован) -->
+                <div class="auth-buttons" id="authButtons">
+                    <button class="btn btn-secondary btn-sm" id="loginBtn">Вход</button>
+                    <button class="btn btn-primary btn-sm" id="registerBtn">Регистрация</button>
+                </div>
+                
+                <!-- ИМЯ ПОЛЬЗОВАТЕЛЯ (показывается, если авторизован) -->
+                <div class="user-name-block" id="userNameBlock" style="display:none;">
+                    <a href="#" data-page="profile" id="userNameLink" class="user-name-link">
+                        <span id="userNameDisplay">👤 Имя</span>
+                    </a>
+                    <button class="btn btn-sm btn-logout" id="logoutBtn">Выйти</button>
+                </div>
+            </nav>
+        </header>
+
+        <!-- СТРАНИЦЫ -->
+        <main>
+
+            <!-- ===== ГЛАВНАЯ ===== -->
+            <section id="page-home" class="page active">
+                <div class="hero">
+                    <div class="hero-content">
+                        <div class="hero-text">
+                            <h2>Профессиональный массаж лица<br>для вашей красоты ✨</h2>
+                            <p>Восстанавливаю кожу, снимаю напряжение,<br>возвращаю молодость и сияние.</p>
+                            <div class="hero-buttons">
+                                <a href="#" data-page="booking" class="btn btn-primary">Записаться</a>
+                                <a href="#" data-page="portfolio" class="btn btn-secondary">Смотреть работы</a>
+                            </div>
+                        </div>
+                        <div class="hero-image">
+                            <div class="master-photo-container">
+                                <img src="./images/master/master.jpg" alt="Инна" class="master-photo" onerror="this.src='https://via.placeholder.com/400x400/ffc0cb/ffffff?text=Инна'">
+                                <div class="floating-shapes">
+                                    <div class="shape shape-1"></div>
+                                    <div class="shape shape-2"></div>
+                                    <div class="shape shape-3"></div>
+                                    <div class="shape shape-4"></div>
+                                    <div class="shape shape-5"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ===== УСЛУГИ ===== -->
+            <section id="page-services" class="page">
+                <div class="container" style="padding: 120px 20px 80px;">
+                    <h2 style="text-align:center; font-size:2.5rem; margin-bottom:3rem;">💆‍♀️ Услуги и цены</h2>
+                    <div class="services-grid" id="servicesGrid"></div>
+                </div>
+            </section>
+
+            <!-- ===== ПОРТФОЛИО ===== -->
+            <section id="page-portfolio" class="page">
+                <div class="container" style="padding: 120px 20px 80px;">
+                    <h2 style="text-align:center; font-size:2.5rem; margin-bottom:3rem;">📸 Мои работы</h2>
+                    <div class="portfolio-grid" id="portfolioGrid"></div>
+                </div>
+            </section>
+
+            <!-- ===== ЗАПИСЬ ===== -->
+            <section id="page-booking" class="page">
+                <div class="container" style="padding: 120px 20px 80px;">
+                    <h2 style="text-align:center; font-size:2.5rem; margin-bottom:3rem;">📅 Записаться</h2>
+                    <div id="bookingGuest" style="text-align:center; padding:40px; background:#fce4ec; border-radius:20px;">
+                        <p style="font-size:1.2rem;">👋 Для записи <strong>войдите</strong> или <strong>зарегистрируйтесь</strong></p>
+                        <button class="btn btn-primary" onclick="showLoginModal()">Войти</button>
+                        <button class="btn btn-secondary" onclick="showRegisterModal()">Регистрация</button>
+                    </div>
+                    <div id="bookingForm" style="display:none;">
+                        <div class="contact-content">
+                            <div class="contact-info">
+                                <h3>Выберите услугу</h3>
+                                <div id="serviceSelection"></div>
+                            </div>
+                            <div class="contact-form">
+                                <form id="bookingFormSubmit">
+                                    <input type="text" id="bookingName" placeholder="Ваше имя" required>
+                                    <input type="tel" id="bookingPhone" placeholder="Телефон" required>
+                                    <label>Дата:</label>
+                                    <input type="date" id="bookingDate" required>
+                                    <label>Время:</label>
+                                    <select id="bookingTime" required>
+                                        <option value="">Выберите время</option>
+                                    </select>
+                                    <div id="noTimeMessage" style="display:none; color:#e91e63; font-weight:500; text-align:center; padding:10px; background:#fff3cd; border-radius:10px; margin-bottom:10px;">
+                                        ⚠️ На эту дату все время занято! Выберите другую дату.
+                                    </div>
+                                    <select id="bookingService" required>
+                                        <option value="">Выберите услугу</option>
+                                    </select>
+                                    <textarea id="bookingMessage" placeholder="Пожелания"></textarea>
+                                    <div class="booking-notice">
+                                        <p>⚠️ Дата и время будут подтверждены мастером</p>
+                                    </div>
+                                    <button type="submit" class="btn btn-primary" style="width:100%;">✅ Записаться</button>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ===== ЛИЧНЫЙ КАБИНЕТ (ПРОФИЛЬ) ===== -->
+            <section id="page-profile" class="page">
+                <div class="container" style="padding: 120px 20px 80px;">
+                    <h2 style="text-align:center; font-size:2.5rem; margin-bottom:1rem;">👤 Личный кабинет</h2>
+                    <p style="text-align:center; color:#666; margin-bottom:2rem;">Ваши данные и записи</p>
+                    
+                    <div id="profileGuest" style="text-align:center; padding:40px; background:#fce4ec; border-radius:20px;">
+                        <p style="font-size:1.2rem;">🔒 Войдите, чтобы увидеть профиль</p>
+                        <button class="btn btn-primary" onclick="showLoginModal()">Войти</button>
+                    </div>
+                    
+                    <div id="profileContent" style="display:none; max-width:550px; margin:0 auto;">
+                        <div style="background:white; padding:2rem; border-radius:20px; box-shadow:0 10px 30px rgba(0,0,0,0.1);">
+                            <div style="text-align:center; font-size:4rem; margin-bottom:0.5rem;">👤</div>
+                            <h3 id="profileName" style="text-align:center; color:#333; margin-bottom:1.5rem;"></h3>
+                            
+                            <div style="margin-bottom:0.8rem;">
+                                <label style="font-weight:500; color:#666; font-size:0.85rem;">Email:</label>
+                                <p id="profileEmail" style="font-size:1rem; padding:0.5rem; background:#f8f9fa; border-radius:10px;"></p>
+                            </div>
+                            <div style="margin-bottom:1.5rem;">
+                                <label style="font-weight:500; color:#666; font-size:0.85rem;">Телефон:</label>
+                                <p id="profilePhone" style="font-size:1rem; padding:0.5rem; background:#f8f9fa; border-radius:10px;"></p>
+                            </div>
+                            
+                            <hr style="margin:1rem 0;">
+                            
+                            <h4 style="margin-bottom:0.8rem;">📋 Мои записи</h4>
+                            <div id="profileBookings" style="margin-top:0.5rem;"></div>
+                            
+                            <hr style="margin:1rem 0;">
+                            
+                            <button class="btn btn-secondary" onclick="logout()" style="width:100%;">🚪 Выйти из профиля</button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ===== АДМИН-ПАНЕЛЬ ===== -->
+            <section id="page-admin" class="page">
+                <div class="container" style="padding: 120px 20px 80px;">
+                    <h2 style="text-align:center; font-size:2.5rem; margin-bottom:0.5rem;">🔑 Админ-панель</h2>
+                    <p style="text-align:center; color:#666; margin-bottom:3rem;">Управление записями клиентов</p>
+                    <div id="adminGuest" style="text-align:center; padding:40px; background:#fce4ec; border-radius:20px;">
+                        <p style="font-size:1.2rem;">🔒 Войдите как мастер</p>
+                        <button class="btn btn-primary" onclick="showLoginModal()">Войти</button>
+                    </div>
+                    <div id="adminContent" style="display:none;">
+                        <div style="padding:20px; background:#fce4ec; border-radius:15px; margin-bottom:2rem;">
+                            <p id="adminStats" style="margin:0; font-weight:500;"></p>
+                            <div style="display:flex; gap:0.5rem; flex-wrap:wrap; margin-top:0.5rem;">
+                                <button class="btn btn-sm btn-secondary" onclick="filterAdminBookings('all')">Все</button>
+                                <button class="btn btn-sm btn-secondary" onclick="filterAdminBookings('pending')">⏳ Ожидают</button>
+                                <button class="btn btn-sm btn-secondary" onclick="filterAdminBookings('confirmed')">✅ Подтверждены</button>
+                                <button class="btn btn-sm btn-secondary" onclick="filterAdminBookings('completed')">✔️ Выполнены</button>
+                                <button class="btn btn-sm btn-secondary" onclick="filterAdminBookings('cancelled')">❌ Отменены</button>
+                            </div>
+                        </div>
+                        <div id="adminBookingsList"></div>
+                        <button class="btn btn-secondary" onclick="logout()" style="margin-top:1rem;">🚪 Выйти</button>
+                    </div>
+                </div>
+            </section>
+
+        </main>
+
+        <!-- ПОДВАЛ -->
+        <footer class="footer">
+            <div class="container"><p>© Инна - Массаж лица</p></div>
+        </footer>
+
+        <!-- МОДАЛКИ -->
+        <div id="loginModal" class="modal">
+            <div class="modal-content">
+                <span class="modal-close" onclick="closeLoginModal()">&times;</span>
+                <h2>Вход</h2>
+                <form id="loginForm">
+                    <input type="text" id="loginEmail" placeholder="Логин или Email" required>
+                    <input type="password" id="loginPassword" placeholder="Пароль" required>
+                    <button type="submit" class="btn btn-primary" style="width:100%;">Войти</button>
+                </form>
+                <p style="text-align:center; margin-top:1rem;">Нет аккаунта? <a href="#" onclick="closeLoginModal();showRegisterModal();">Регистрация</a></p>
+            </div>
+        </div>
+        <div id="registerModal" class="modal">
+            <div class="modal-content">
+                <span class="modal-close" onclick="closeRegisterModal()">&times;</span>
+                <h2>Регистрация</h2>
+                <form id="registerForm">
+                    <input type="text" placeholder="Имя" required>
+                    <input type="email" placeholder="Email" required>
+                    <input type="tel" placeholder="Телефон" required>
+                    <input type="password" placeholder="Пароль" required>
+                    <button type="submit" class="btn btn-primary" style="width:100%;">Зарегистрироваться</button>
+                </form>
+                <p style="text-align:center; margin-top:1rem;">Уже есть аккаунт? <a href="#" onclick="closeRegisterModal();showLoginModal();">Войти</a></p>
+            </div>
+        </div>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
